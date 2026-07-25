@@ -150,33 +150,6 @@ JWT_REFRESH_SECRET="your-32-character-refresh-secret-here"
 3. Copy `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` into `.env`.
 
 ---
-
-## 🚀 Deployment Guide (Vercel)
-
-1. Push your repository to GitHub.
-2. Import the repo on [Vercel](https://vercel.com).
-3. Set the Environment Variables (`DATABASE_URL`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `NEXT_PUBLIC_APP_URL`).
-4. Click **Deploy**. Vercel will automatically build and deploy Next.js 15 routes.
-
----
-
-## 🧪 Running Unit & API Tests
-
-LinkPulse includes a complete test suite powered by **Vitest**:
-
-```bash
-# Run tests
-npm test
-```
-
-Tests cover:
-- Shortcode NanoID generation & reserved route checking
-- Zod client/server validation schemas
-- Bcrypt password hashing & comparison
-- JWT token signing & verification
-
----
-
 ## 📡 REST API Documentation
 
 ### Authentication
@@ -199,13 +172,3 @@ Tests cover:
 - `GET /api/analytics/overview` — Get global user metrics
 - `GET /api/analytics/:id` — Get link-specific time-series & demographic metrics
 - `GET /:shortCode` — Dynamic high-speed redirect handler
-
----
-
-## 🎓 Software Engineering Interview Discussion Points
-
-When presenting LinkPulse in technical interviews, highlight:
-1. **Caching Architecture**: Using Redis as a write-through / read-aside cache in front of PostgreSQL to scale redirect traffic to thousands of requests per second.
-2. **Token Rotation Security**: Implementing refresh token hashes in PostgreSQL to prevent replay attacks and allow instant session revocation across devices.
-3. **Clean Decoupled Architecture**: Strictly separating Route Handlers, Service Layer, Zod Validators, and UI Components so business logic can be tested in isolation.
-4. **Collision Handling**: Using nano-id generation with deterministic retry loops and reserved keyword sets to ensure no internal routing conflicts occur.
